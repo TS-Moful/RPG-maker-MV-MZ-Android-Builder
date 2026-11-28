@@ -13,11 +13,6 @@
 
 ---
 
-## 📸 Интерфейс / Screenshots
-
-| Русский (RU) | English (EN) |
-| :---: | :---: |
-| ![RU Interface](docs/screenshots/preview_linear_devtool_ru.png) | ![EN Interface](docs/screenshots/preview_linear_devtool_en.png) |
 
 ---
 
