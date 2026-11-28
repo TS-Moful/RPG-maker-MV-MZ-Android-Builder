@@ -1,0 +1,67 @@
+name: Bug Report / Сообщить об ошибке
+description: Report a bug in the converter, APK build, or touch gamepad / Сообщить о сбое конвертера, сборки APK или оверлея
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Заполните поля ниже — это поможет быстрее воспроизвести проблему.
+        Thanks for reporting! Please fill out the details below.
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: RPG Maker Version / Версия движка
+      options:
+        - RPG Maker MV
+        - RPG Maker MZ
+        - Converter GUI / Environment (до сборки игры)
+        - Other / Другое
+    validations:
+      required: true
+
+  - type: dropdown
+    id: run_mode
+    attributes:
+      label: How are you running the app? / Как запущена программа?
+      options:
+        - Portable Converter.exe
+        - From source (python converter_app/main.py)
+    validations:
+      required: true
+
+  - type: input
+    id: os_android
+    attributes:
+      label: Windows & Android Versions / Версия Windows и Android
+      placeholder: "e.g. Windows 11 23H2 / Android 14 (Pixel 7)"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: sdk_source
+    attributes:
+      label: JDK & Android SDK Source / Источник JDK и SDK
+      options:
+        - Portable Runtime/ (downloaded via app)
+        - System / Android Studio
+        - Not applicable / Не применимо
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / Что произошло?
+      description: Describe the issue and steps to reproduce. / Опишите проблему и шаги для воспроизведения.
+      placeholder: "1. Selected www folder...\n2. Clicked Build APK...\n3. Error occurred..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build Log or Traceback / Лог сборки или ошибка
+      description: Paste relevant lines from the Build Log tab (please remove personal file paths if needed).
+      render: text

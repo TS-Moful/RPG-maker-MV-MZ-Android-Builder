@@ -1,0 +1,53 @@
+name: Build & Release Portable
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-portable:
+    name: Build Windows Portable Distribution
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests before packaging
+        run: |
+          python -m unittest discover -s converter_app/tests -v
+          python converter_app/tests/test_localization.py
+          python converter_app/test_universality.py
+
+      - name: Build portable executable & archive
+        run: python converter_app/build_distribution.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RPG_Maker_Android_Converter_Portable
+          path: dist/RPG_Maker_Android_Converter_Portable.zip
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/RPG_Maker_Android_Converter_Portable.zip
+          generate_release_notes: true

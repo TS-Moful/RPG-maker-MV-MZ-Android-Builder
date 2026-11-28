@@ -1,0 +1,50 @@
+# Proprietary game files & original reference folder (never commit copyrighted assets)
+www/
+rpgmaker-to-android-main/
+
+# Build, PyInstaller & Distribution outputs
+build/
+dist/
+*.spec
+*.apk
+*.aab
+
+# Converter runtime, temporary builds, outputs & user-local config
+converter_app/Runtime/
+converter_app/work/
+converter_app/output/
+converter_app/config.json
+
+# Dev / scratch scripts & temporary capture artifacts
+converter_app/capture_*.py
+converter_app/render_design_concepts.py
+converter_app/test_builder.py
+converter_app/test_environment.py
+converter_app/test_gui.py
+converter_app/test_stage2.py
+converter_app/test_stage4.py
+converter_app/test_out.txt
+converter_app/preview_*.png
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Android / Gradle local caches inside templates
+**/.gradle/
+**/build/
+**/local.properties
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.suo
+*.user
+Thumbs.db
+.DS_Store

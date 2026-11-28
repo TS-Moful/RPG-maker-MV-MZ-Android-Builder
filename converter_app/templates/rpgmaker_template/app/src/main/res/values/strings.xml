@@ -1,0 +1,6 @@
+<resources>
+    <string name="exit_title">Exit</string>
+    <string name="exit_message">Do you really want to exit the game?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+</resources>

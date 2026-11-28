@@ -1,0 +1,37 @@
+name: CI Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Windows Unit & Integration Tests
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyQt6 Pillow
+
+      - name: Run unit tests
+        run: python -m unittest discover -s converter_app/tests -v
+
+      - name: Run localization & GUI tests (offscreen)
+        run: python converter_app/tests/test_localization.py
+
+      - name: Run MV/MZ universality tests
+        run: python converter_app/test_universality.py
