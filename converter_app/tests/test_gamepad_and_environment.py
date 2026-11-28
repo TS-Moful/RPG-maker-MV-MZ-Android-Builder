@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 # Add project root to path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -123,18 +124,29 @@ class TestRuntimeFallback(unittest.TestCase):
             self.assertTrue(is_directory_writable(p))
 
     def test_writable_check_on_protected_dir(self):
-        # System32 non-existent subfolder should fail write check
-        protected_dir = Path("C:/Windows/System32/MockProtectedDir_12345")
-        self.assertFalse(is_directory_writable(protected_dir))
+        # An unwritable path (e.g. nested under a regular file) must fail even under elevated CI runners,
+        # and PermissionError when creating the probe file must also return False.
+        with tempfile.TemporaryDirectory() as tmp:
+            blocker = Path(tmp) / "blocker_file"
+            blocker.write_text("not a directory", encoding="utf-8")
+            self.assertFalse(is_directory_writable(blocker / "MockProtectedDir"))
+
+            existing_dir = Path(tmp) / "readonly_sim"
+            existing_dir.mkdir()
+            with patch("builtins.open", side_effect=PermissionError("Access denied")):
+                self.assertFalse(is_directory_writable(existing_dir))
 
     def test_environment_manager_fallback(self):
-        protected_dir = "C:/Windows/System32/MockProtectedDir_12345"
-        mgr = EnvironmentManager(runtime_dir=protected_dir)
+        with tempfile.TemporaryDirectory() as tmp:
+            blocker = Path(tmp) / "blocker_file"
+            blocker.write_text("not a directory", encoding="utf-8")
+            protected_dir = str(blocker / "Runtime")
+            mgr = EnvironmentManager(runtime_dir=protected_dir)
 
-        # get_writable_runtime_dir should redirect to LocalAppData
-        writable = mgr.get_writable_runtime_dir()
-        fallback = get_fallback_runtime_dir()
-        self.assertEqual(str(writable.resolve()), str(fallback.resolve()))
+            # get_writable_runtime_dir should redirect to LocalAppData
+            writable = mgr.get_writable_runtime_dir()
+            fallback = get_fallback_runtime_dir()
+            self.assertEqual(str(writable.resolve()), str(fallback.resolve()))
 
     def test_config_path_fallback(self):
         mgr = EnvironmentManager()
